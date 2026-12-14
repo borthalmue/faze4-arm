@@ -1,7 +1,7 @@
 List,Group,Item,Spec,Needed,Pack,Price USD,Price from,Note,Link
 A,Electronics,Gearbox motor,"STEPPERONLINE NEMA 17, 1.5 A, 39 mm, with cable",1,1,15.00,NOT CHECKED,,https://www.amazon.com/dp/B07LF898KN
 A,Electronics,Stepper driver,"EBYSAICO TB6600, 9-42 V, 4 A peak",1,1,9.98,"Amazon, 13 Dec 2026",reused in the arm,https://www.amazon.com/s?k=EBYSAICO+TB6600
-A,Electronics,12 V power supply,"2 A or more, screw-terminal plug",1,1,10.00,NOT CHECKED,to add,https://www.amazon.com/s?k=12V+2A+power+supply+screw+terminal+adapter
+A,Electronics,12 V power supply,"2 A or more, screw-terminal plug",1,1,10.00,NOT CHECKED,,https://www.amazon.com/s?k=12V+2A+power+supply+screw+terminal+adapter
 A,Electronics,"Arduino Uno R3 with USB data cable, jumper wires",Uno R3,2 boards,2,,,"not priced, not in the total",https://www.amazon.com/s?k=Arduino+Uno+R3
 A,Bearings,693ZZ bearing,3 x 8 x 4 mm,34,40-pack,9.99,"Amazon, 13 Dec 2026",,https://www.amazon.com/s?k=693ZZ+bearing+40+pack
 A,Bearings,6703-2RS bearing,"17 x 23 x 4 mm, FOCMKEAS",2,2-pack,5.49,"Amazon, 13 Dec 2026",,https://www.amazon.com/s?k=FOCMKEAS+6703-2RS+2+pcs
