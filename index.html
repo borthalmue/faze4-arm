@@ -1,0 +1,234 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Faze4 arm: parts, files, code</title>
+<style>
+  body { font-family: -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; color: #111; background: #fff;
+         max-width: 46rem; margin: 0 auto; padding: 1rem; line-height: 1.5; }
+  h1 { font-size: 1.5rem; line-height: 1.25; }
+  h2 { font-size: 1.2rem; margin-top: 2.5rem; border-bottom: 1px solid #ccc; }
+  h3 { font-size: 1rem; margin-top: 1.5rem; }
+  .warn { border: 2px solid #b00; padding: 0 .8rem; }
+  .scroll { overflow-x: auto; }
+  table { border-collapse: collapse; width: 100%; font-size: .85rem; }
+  th, td { border: 1px solid #ccc; padding: .25rem .4rem; text-align: left; vertical-align: top; }
+  tr.group td { background: #eee; font-weight: bold; }
+  .num { text-align: right; }
+  .unchecked { color: #b00; }
+  pre { background: #f4f4f4; padding: .6rem; overflow-x: auto; font-size: .78rem; }
+  summary { cursor: pointer; }
+</style>
+</head>
+<body>
+
+<h1>Faze4 robot arm on two Arduino Unos</h1>
+<div class="warn"><p><b>Not built or tested yet.</b> Have a qualified adult wire the mains side. The arm
+falls if the power is cut.</p></div>
+
+<h2>Downloads</h2>
+<ul>
+  <li><a href="downloads/arm-print-files.zip" download>Arm print files</a> (2.6 MB)</li>
+  <li><a href="downloads/electronics-box.zip" download>Electronics box</a> (0.8 MB, draft)</li>
+  <li><a href="downloads/arm-code.zip" download>Code and setup notes</a> (0.02 MB)</li>
+  <li><a href="files/wiring.pdf">Wiring drawings</a></li>
+  <li><a href="files/bom.csv" download>Parts list spreadsheet</a></li>
+  <li><a href="https://github.com/Source-Robotics/Faze4-Robotic-arm/blob/master/Assembly%20instructions%203.1.pdf">Assembly instructions</a> (Faze4's)</li>
+</ul>
+
+<h2>Parts list</h2>
+<p>About $903 US before tax and shipping, plus two Arduino Unos and a 3D printer. $536 of it
+is <span class="unchecked">not checked</span>.</p>
+<details><summary>A. Test gearbox, build first ($82)</summary>
+<div class="scroll"><table><tr><th>Item</th><th>Spec</th><th>Needed</th><th>Buy</th><th class="num">USD</th><th>Price from</th></tr>
+<tr class="group"><td colspan="6">Electronics</td></tr>
+<tr><td><a href="https://www.amazon.com/dp/B07LF898KN">Gearbox motor</a></td><td>STEPPERONLINE NEMA 17, 1.5 A, 39 mm, with cable</td><td>1</td><td>1</td><td class="num">15.00</td><td class="unchecked">NOT CHECKED</td></tr>
+<tr><td><a href="https://www.amazon.com/s?k=EBYSAICO+TB6600">Stepper driver</a><br><small>reused in the arm</small></td><td>EBYSAICO TB6600, 9-42 V, 4 A peak</td><td>1</td><td>1</td><td class="num">9.98</td><td>Amazon, 13 Dec 2026</td></tr>
+<tr><td><a href="https://www.amazon.com/s?k=12V+2A+power+supply+screw+terminal+adapter">12 V power supply</a><br><small>to add</small></td><td>2 A or more, screw-terminal plug</td><td>1</td><td>1</td><td class="num">10.00</td><td class="unchecked">NOT CHECKED</td></tr>
+<tr><td><a href="https://www.amazon.com/s?k=Arduino+Uno+R3">Arduino Uno R3 with USB data cable, jumper wires</a><br><small>not priced, not in the total</small></td><td>Uno R3</td><td>2 boards</td><td>2</td><td class="num"></td><td></td></tr>
+<tr class="group"><td colspan="6">Bearings</td></tr>
+<tr><td><a href="https://www.amazon.com/s?k=693ZZ+bearing+40+pack">693ZZ bearing</a></td><td>3 x 8 x 4 mm</td><td>34</td><td>40-pack</td><td class="num">9.99</td><td>Amazon, 13 Dec 2026</td></tr>
+<tr><td><a href="https://www.amazon.com/s?k=FOCMKEAS+6703-2RS+2+pcs">6703-2RS bearing</a></td><td>17 x 23 x 4 mm, FOCMKEAS</td><td>2</td><td>2-pack</td><td class="num">5.49</td><td>Amazon, 13 Dec 2026</td></tr>
+<tr><td><a href="https://www.amazon.com/s?k=uxcell+6807-2RS+2pcs+35x47x7">6807-2RS bearing</a></td><td>35 x 47 x 7 mm, uxcell</td><td>1</td><td>2-pack</td><td class="num">7.29</td><td>Amazon, 13 Dec 2026</td></tr>
+<tr class="group"><td colspan="6">Screws</td></tr>
+<tr><td><a href="https://www.amazon.com/s?k=MOPFOL+340pcs+M3+screws+nuts+pan+head">M3 screw and nut kit</a><br><small>also used in the arm</small></td><td>MOPFOL 340 pc, pan head, M3x5 to x20</td><td>x20: 5, x10: 5, x5: 4, nut: 1</td><td>1 kit</td><td class="num">9.99</td><td>Amazon, 13 Dec 2026</td></tr>
+<tr><td><a href="https://www.amazon.com/s?k=cSeao+M3+x+25mm+pan+head+phillips">M3 x 25 pan head</a></td><td>cSeao, with nuts</td><td>12</td><td>1 pack</td><td class="num">6.39</td><td>Amazon, 13 Dec 2026</td></tr>
+<tr><td><a href="https://www.amazon.com/s?k=HilBeliFU+M3+set+screw+200pcs">M3 set screw, 4 mm</a><br><small>enough for the arm too</small></td><td>HilBeliFU 200 pc kit</td><td>1 (arm: 6)</td><td>1 kit</td><td class="num">7.99</td><td>Amazon, 13 Dec 2026</td></tr>
+</table></div>
+</details>
+<details><summary>B. Rest of the arm ($821)</summary>
+<div class="scroll"><table><tr><th>Item</th><th>Spec</th><th>Needed</th><th>Buy</th><th class="num">USD</th><th>Price from</th></tr>
+<tr class="group"><td colspan="6">Filament</td></tr>
+<tr><td><a href="https://www.amazon.com/s?k=ELEGOO+PETG+3kg+white+1.75">PETG 1.75 mm</a><br><small>also prints the test gearbox</small></td><td>3 kg spool</td><td>about 7 kg</td><td>2 x 3 kg</td><td class="num">66.58</td><td>Amazon, 13 Dec 2026</td></tr>
+<tr><td><a href="https://www.amazon.com/s?k=PETG+1.75mm+2kg">PETG 1.75 mm, more</a></td><td>to reach 8 kg</td><td>2 kg</td><td>2 x 1 kg</td><td class="num">22.00</td><td class="unchecked">NOT CHECKED</td></tr>
+<tr class="group"><td colspan="6">Motors</td></tr>
+<tr><td><a href="https://www.omc-stepperonline.com/nema-23-stepper-motor-2-4nm-339-79oz-in-4a-57x57x82mm-8mm-shaft-4-wires-23hs32-4004s">Joint 2 NEMA 23</a><br><small>choice not final</small></td><td>23HS32-4004S, single shaft, 4 A, 2.4 N·m</td><td>1</td><td>1</td><td class="num">18.92</td><td>maker&#x27;s shop, not Amazon</td></tr>
+<tr><td><a href="https://www.omc-stepperonline.com/nema-23-bipolar-0-9deg-1-26nm-178-4oz-in-2-8a-2-5v-57x57x56mm-4-wires-23hm22-2804s">NEMA 23, 0.9 degree</a></td><td>23HM22-2804S, 2.8 A, single shaft</td><td>1</td><td>1</td><td class="num">18.46</td><td>maker&#x27;s shop, not Amazon</td></tr>
+<tr><td><a href="https://www.omc-stepperonline.com/nema-23-bipolar-1-8deg-1-16nm-164-3oz-in-1-5a-5-4v-57x57x56mm-4-wires-23hs22-1504s">NEMA 23, 1.5 A</a></td><td>23HS22-1504S, single shaft</td><td>1</td><td>1</td><td class="num">13.37</td><td>maker&#x27;s shop, not Amazon</td></tr>
+<tr><td><a href="https://www.omc-stepperonline.com/nema-17-bipolar-45ncm-64oz-in-2a-42x42x40mm-4-wires-w-1m-cable-connector-17hs16-2004s1">NEMA 17</a></td><td>17HS16-2004S1, 2 A, 40 mm</td><td>2 (one is the gearbox motor)</td><td>1</td><td class="num">9.13</td><td>maker&#x27;s shop, not Amazon</td></tr>
+<tr><td><a href="https://www.omc-stepperonline.com/nema-14-stepper-motor-bipolar-l-33mm-w-gear-ratio-19-1-planetary-gearbox-14hs13-0804s-pg19">Wrist motor NEMA 14, 19:1</a></td><td>14HS13-0804S-PG19, 32 mm round gearbox</td><td>1</td><td>1</td><td class="num">34.92</td><td>maker&#x27;s shop, not Amazon</td></tr>
+<tr class="group"><td colspan="6">Electronics</td></tr>
+<tr><td><a href="https://www.amazon.com/s?k=EBYSAICO+TB6600">Stepper drivers</a></td><td>EBYSAICO TB6600</td><td>6 (1 from part A)</td><td>5</td><td class="num">49.90</td><td>Amazon, 13 Dec 2026</td></tr>
+<tr><td><a href="https://www.amazon.com/s?k=Mean+Well+LRS-350-24">24 V supply</a><br><small>mains: see warning</small></td><td>Mean Well LRS-350-24</td><td>1</td><td>1</td><td class="num">35.00</td><td class="unchecked">NOT CHECKED</td></tr>
+<tr><td><a href="https://www.amazon.com/s?k=Mean+Well+LRS-350-36">36 V supply</a><br><small>joint 2; mains</small></td><td>Mean Well LRS-350-36</td><td>1</td><td>1</td><td class="num">35.00</td><td class="unchecked">NOT CHECKED</td></tr>
+<tr><td><a href="https://www.amazon.com/s?k=JQX-30F+2Z+24V+DC+relay">Relays</a></td><td>JQX-30F 2Z, 24 V DC coil, both contact sets in series</td><td>2</td><td>2</td><td class="num">18.00</td><td class="unchecked">NOT CHECKED</td></tr>
+<tr><td><a href="https://www.amazon.com/s?k=1N4007+diode+pack">Relay coil diodes</a></td><td>1N4007</td><td>2</td><td>pack</td><td class="num">5.00</td><td class="unchecked">NOT CHECKED</td></tr>
+<tr><td><a href="https://www.amazon.com/s?k=22mm+emergency+stop+button+2NC">Emergency stop</a><br><small>1NO+1NC will not do</small></td><td>22 mm, twist release, 2 NC contacts</td><td>1</td><td>1</td><td class="num">9.00</td><td class="unchecked">NOT CHECKED</td></tr>
+<tr><td><a href="https://www.amazon.com/s?k=fused+switched+C14+inlet+module+with+cord">Mains inlet and cord</a><br><small>mains</small></td><td>fused, switched IEC C14</td><td>1</td><td>1</td><td class="num">15.00</td><td class="unchecked">NOT CHECKED</td></tr>
+<tr><td><a href="https://www.amazon.com/s?k=inline+blade+fuse+holder+16AWG+fuses">Blade fuse holders and fuses</a></td><td>inline, 10 A and 5 A</td><td>2</td><td>1 set</td><td class="num">8.00</td><td class="unchecked">NOT CHECKED</td></tr>
+<tr><td><a href="https://www.amazon.com/s?k=5V+3A+power+adapter">5 V adapter for tool</a></td><td>5 V 3 A plug-in</td><td>1</td><td>1</td><td class="num">9.00</td><td class="unchecked">NOT CHECKED</td></tr>
+<tr><td><a href="https://www.amazon.com/s?k=logic+level+MOSFET+module+2+pack">MOSFET modules</a></td><td>logic level (tool end)</td><td>2</td><td>2</td><td class="num">8.00</td><td class="unchecked">NOT CHECKED</td></tr>
+<tr><td><a href="https://www.amazon.com/s?k=PC817+optocoupler+4.7k+resistor+kit">Optocouplers and resistors</a></td><td>PC817 x2, 4.7 kOhm x2</td><td>2 + 2</td><td>pack</td><td class="num">9.00</td><td class="unchecked">NOT CHECKED</td></tr>
+<tr><td><a href="https://www.amazon.com/s?k=USB+A+to+B+cable+2+pack">USB data cables</a><br><small>skip if owned</small></td><td>USB A-B, for the Unos</td><td>2</td><td>2</td><td class="num">7.00</td><td class="unchecked">NOT CHECKED</td></tr>
+<tr class="group"><td colspan="6">Sensors and belts</td></tr>
+<tr><td><a href="https://www.amazon.com/s?k=M8+inductive+proximity+sensor+NPN+NO+2+pack">Inductive sensors</a><br><small>joints 1, 6</small></td><td>M8, NPN, normally open</td><td>2</td><td>2-pack</td><td class="num">12.00</td><td class="unchecked">NOT CHECKED</td></tr>
+<tr><td><a href="https://www.amazon.com/s?k=micro+limit+switch+roller+lever+solder+20+pack">Micro switches</a><br><small>joints 2-5</small></td><td>roller lever, bare solder tabs</td><td>5</td><td>20-pack</td><td class="num">7.00</td><td class="unchecked">NOT CHECKED</td></tr>
+<tr><td><a href="https://www.ebay.com/itm/302530950073">HTD 5M belts, 10 mm wide</a></td><td>lengths 285, 430, 490 mm</td><td>1 each</td><td>3</td><td class="num">12.00</td><td class="unchecked">NOT CHECKED</td></tr>
+<tr class="group"><td colspan="6">Wire</td></tr>
+<tr><td><a href="https://www.amazon.com/s?k=22AWG+silicone+wire+4+colors+10m">22 AWG single wires</a><br><small>not jacketed cable</small></td><td>4 colours x 10 m, 1.7 mm OD or less</td><td>4 x 10 m</td><td>1 set</td><td class="num">18.00</td><td class="unchecked">NOT CHECKED</td></tr>
+<tr><td><a href="https://www.amazon.com/s?k=24AWG+wire+2+colors+10m">24 AWG single wires</a></td><td>2 colours x 10 m</td><td>2 x 10 m</td><td>1 set</td><td class="num">12.00</td><td class="unchecked">NOT CHECKED</td></tr>
+<tr><td><a href="https://www.amazon.com/s?k=18AWG+silicone+wire+red+black">18 AWG wire</a></td><td>red and black</td><td>1 set</td><td>1 set</td><td class="num">10.00</td><td class="unchecked">NOT CHECKED</td></tr>
+<tr><td><a href="https://www.amazon.com/s?k=28AWG+wire+kit+10+colors">Tool cable wires</a></td><td>8 + 2 wires, 3 m, 1.2 mm OD or less</td><td>10 x 3 m</td><td>1 set</td><td class="num">9.00</td><td class="unchecked">NOT CHECKED</td></tr>
+<tr><td><a href="https://www.amazon.com/s?k=JST+XH+connector+kit">JST XH kit and hook-up wire</a></td><td>crimp after threading</td><td>1</td><td>1</td><td class="num">10.00</td><td class="unchecked">NOT CHECKED</td></tr>
+<tr><td><a href="https://www.amazon.com/s?k=12+position+screw+terminal+strip+bus+bar">Screw strips and bus bars</a></td><td>3 x 12-way strips, 2 bus bars</td><td>3 + 2</td><td>1 set</td><td class="num">12.00</td><td class="unchecked">NOT CHECKED</td></tr>
+<tr><td><a href="https://www.amazon.com/s?k=heat+shrink+sleeving+zip+tie+kit">Heat-shrink, sleeving, 3 mm zip ties</a></td><td></td><td>1 set</td><td>1 set</td><td class="num">10.00</td><td class="unchecked">NOT CHECKED</td></tr>
+<tr class="group"><td colspan="6">Bearings</td></tr>
+<tr><td><a href="https://www.amazon.com/s?k=693ZZ+bearing+40+pack">693ZZ</a></td><td>3 x 8 x 4</td><td>200 (34 in part A)</td><td>4 x 40-pack</td><td class="num">39.96</td><td>Amazon, 13 Dec 2026</td></tr>
+<tr><td><a href="https://www.amazon.com/s?k=uxcell+6807-2RS+2pcs+35x47x7">6807-2RS</a></td><td>35 x 47 x 7</td><td>7 (1 in part A)</td><td>3 x 2-pack</td><td class="num">21.87</td><td>Amazon, 13 Dec 2026</td></tr>
+<tr><td><a href="https://www.amazon.com/s?k=6810-2RS+50x65x7+10+pack">6810-2RS</a></td><td>50 x 65 x 7 (not 50x67)</td><td>9</td><td>10-pack</td><td class="num">25.00</td><td class="unchecked">NOT CHECKED</td></tr>
+<tr><td><a href="https://www.amazon.com/s?k=FOCMKEAS+6703-2RS+2+pcs">6703-2RS</a></td><td>17 x 23 x 4</td><td>4 (2 in part A)</td><td>2-pack</td><td class="num">5.49</td><td>Amazon, 13 Dec 2026</td></tr>
+<tr><td><a href="https://www.amazon.com/s?k=6902-2RS+15x28x7+10+pack">6902-2RS</a></td><td>15 x 28 x 7</td><td>6</td><td>10-pack</td><td class="num">13.00</td><td class="unchecked">NOT CHECKED</td></tr>
+<tr><td><a href="https://www.amazon.com/s?k=623ZZ+bearing+50+pack">623ZZ</a></td><td>3 x 10 x 4</td><td>40</td><td>50-pack</td><td class="num">12.00</td><td class="unchecked">NOT CHECKED</td></tr>
+<tr><td><a href="https://www.amazon.com/s?k=MR105ZZ+bearing+50+pack">MR105ZZ</a></td><td>5 x 10 x 4</td><td>32</td><td>50-pack</td><td class="num">12.00</td><td class="unchecked">NOT CHECKED</td></tr>
+<tr><td><a href="https://www.amazon.com/s?k=625ZZ+bearing+20+pack">625ZZ</a></td><td>5 x 16 x 5</td><td>13</td><td>20-pack</td><td class="num">9.00</td><td class="unchecked">NOT CHECKED</td></tr>
+<tr><td><a href="https://www.amazon.com/s?k=6704-2RS+20x27x4+2+pack">6704-2RS</a></td><td>20 x 27 x 4</td><td>2</td><td>2-pack</td><td class="num">8.00</td><td class="unchecked">NOT CHECKED</td></tr>
+<tr class="group"><td colspan="6">Screws</td></tr>
+<tr><td><a href="https://www.amazon.com/s?k=cSeao+M3+x+25mm+pan+head+phillips">M3 x 25 pan head</a></td><td>need 64 in all</td><td>64</td><td>1 more pack</td><td class="num">6.39</td><td>Amazon, 13 Dec 2026</td></tr>
+<tr><td><a href="https://www.amazon.com/s?k=cSeao+M3+x+30mm+pan+head+phillips">M3 x 30 pan head</a></td><td></td><td>52</td><td>2 x 40-pack</td><td class="num">13.18</td><td>Amazon, 13 Dec 2026</td></tr>
+<tr><td><a href="https://www.amazon.com/s?k=cSeao+M3+x+20mm+pan+head+phillips">M3 x 20 pan head</a></td><td>kit gives 20</td><td>53</td><td>1 x 50-pack</td><td class="num">6.39</td><td>Amazon, 13 Dec 2026</td></tr>
+<tr><td><a href="https://www.amazon.com/s?k=cSeao+M3+x+10mm+pan+head+phillips">M3 x 10 pan head</a></td><td>kit gives 20</td><td>54</td><td>1 x 50-pack</td><td class="num">5.79</td><td>Amazon, 13 Dec 2026</td></tr>
+<tr><td><a href="https://www.amazon.com/s?k=M3x15+pan+head+phillips+screw+100+pack">M3 x 15 pan head</a></td><td></td><td>54</td><td>100-pack</td><td class="num">6.00</td><td class="unchecked">NOT CHECKED</td></tr>
+<tr><td><a href="https://www.amazon.com/s?k=M3+pan+head+screw+nut+kit">M3 x 5 pan head, M3 nuts, M3 x 8</a><br><small>from the part A screw kit</small></td><td>from the screw kit</td><td>x5: 12, nuts: 6+, x8: 8</td><td>in kit</td><td class="num"></td><td></td></tr>
+<tr><td><a href="https://www.amazon.com/s?k=M2+pan+head+phillips+screw+assortment+kit">M2 kit</a></td><td>pan head 5, 8, 10-12 mm, nuts</td><td>3, 8, 7; nuts 2</td><td>1 kit</td><td class="num">8.00</td><td class="unchecked">NOT CHECKED</td></tr>
+<tr><td><a href="https://www.amazon.com/s?k=M5x20+socket+head+cap+screw+50+pack">M5 x 20 socket cap</a></td><td></td><td>27</td><td>50-pack</td><td class="num">8.00</td><td class="unchecked">NOT CHECKED</td></tr>
+<tr><td><a href="https://www.amazon.com/s?k=M5+socket+head+screw+assortment+8mm+to+40mm+nuts">M5 kit</a></td><td>socket cap 8, 25, 30, 40 mm, nuts</td><td>12, 8, 13, 10; nuts 15</td><td>1 kit</td><td class="num">14.00</td><td class="unchecked">NOT CHECKED</td></tr>
+<tr><td><a href="https://www.amazon.com/s?k=M10x60+socket+head+cap+screw+with+nuts">M10 x 60 socket cap and nuts</a></td><td></td><td>4 + 4</td><td>1 pack</td><td class="num">9.00</td><td class="unchecked">NOT CHECKED</td></tr>
+<tr><td><a href="https://www.amazon.com/s?k=M3x4x5+heat+set+insert+100+pack">M3 x 4 brass heat-set inserts</a></td><td></td><td>12 (more for tool plate)</td><td>100-pack</td><td class="num">7.00</td><td class="unchecked">NOT CHECKED</td></tr>
+<tr class="group"><td colspan="6">Box</td></tr>
+<tr><td><a href="https://www.amazon.com/s?k=plywood+12mm+sheet">Plywood 12 mm</a><br><small>price covers next 4 rows</small></td><td>900 x 600 mm</td><td>1</td><td>box wood lot</td><td class="num">68.00</td><td class="unchecked">NOT CHECKED</td></tr>
+<tr><td><a href="https://www.amazon.com/s?k=plywood+5mm+sheet">Plywood 5 mm</a><br><small>in lot</small></td><td>900 x 600 mm, two lids</td><td>1</td><td>lot</td><td class="num"></td><td class="unchecked">NOT CHECKED</td></tr>
+<tr><td><a href="https://www.amazon.com/s?k=1x4+pine+board+8ft">1x4 pine</a><br><small>in lot</small></td><td>19 x 89 mm, 8 ft</td><td>2</td><td>lot</td><td class="num"></td><td class="unchecked">NOT CHECKED</td></tr>
+<tr><td><a href="https://www.amazon.com/s?k=wood+screws+3.5x12">Wood screws 3.5 x 12</a><br><small>in lot</small></td><td></td><td>80</td><td>lot</td><td class="num"></td><td class="unchecked">NOT CHECKED</td></tr>
+<tr><td><a href="https://www.amazon.com/s?k=wood+screws+4x30">Wood screws 4 x 30</a><br><small>in lot</small></td><td></td><td>30</td><td>lot</td><td class="num"></td><td class="unchecked">NOT CHECKED</td></tr>
+<tr><td><a href="https://www.amazon.com/s?k=slotted+wire+duct+25x25">Slotted wire duct</a><br><small>price covers next 4 rows</small></td><td>25 x 25 mm: 556, 680, 316 mm</td><td>1.6 m</td><td>box hardware lot</td><td class="num">20.00</td><td class="unchecked">NOT CHECKED</td></tr>
+<tr><td><a href="https://www.amazon.com/s?k=M4x16+machine+screw+washer">M4 x 16 screws and washers</a><br><small>in lot</small></td><td>under the supplies</td><td>8 + 16</td><td>lot</td><td class="num"></td><td class="unchecked">NOT CHECKED</td></tr>
+<tr><td><a href="https://www.amazon.com/s?k=M3+5mm+spacer">M3 spacers</a><br><small>in lot</small></td><td>5 mm</td><td>16</td><td>lot</td><td class="num"></td><td class="unchecked">NOT CHECKED</td></tr>
+<tr><td><a href="https://www.amazon.com/s?k=20mm+rubber+grommet">Grommet</a><br><small>in lot</small></td><td>20 mm</td><td>1</td><td>lot</td><td class="num"></td><td class="unchecked">NOT CHECKED</td></tr>
+<tr><td><a href="https://www.amazon.com/s?k=rubber+feet+10mm">Rubber feet</a><br><small>in lot</small></td><td>10 mm or taller</td><td>1 set</td><td>lot</td><td class="num"></td><td class="unchecked">NOT CHECKED</td></tr>
+</table></div>
+</details>
+<details><summary>Optional</summary>
+<div class="scroll"><table><tr><th>Item</th><th>Spec</th><th>Needed</th><th>Buy</th><th class="num">USD</th><th>Price from</th></tr>
+<tr class="group"><td colspan="6">Optional</td></tr>
+<tr><td><a href="https://www.amazon.com/s?k=digital+multimeter">Multimeter</a><br><small>needed for wiring checks</small></td><td>if you have none</td><td>1</td><td>1</td><td class="num">15.00</td><td class="unchecked">NOT CHECKED</td></tr>
+<tr><td><a href="https://www.amazon.com/s?k=MG996R+servo">Gripper servo</a><br><small>tool end</small></td><td>MG996R</td><td>1</td><td>1</td><td class="num">8.00</td><td class="unchecked">NOT CHECKED</td></tr>
+<tr><td><a href="https://www.amazon.com/s?k=4mm+pneumatic+bulkhead+M12+tube">Air fittings and 4 mm tube</a><br><small>air gripper only (Faze4 list)</small></td><td>2 x M12 bulkheads, 4 M12 nuts, tube</td><td>set</td><td>1 set</td><td class="num">14.00</td><td class="unchecked">NOT CHECKED</td></tr>
+</table></div>
+</details>
+<details><summary>Printed parts (about 7 kg, 700+ hours)</summary>
+<div class="scroll"><table><tr><th>Part</th><th>Qty</th></tr>
+<tr class="group"><td colspan="2">00 Test gearbox (joint 4)</td></tr>
+<tr><td>11_1 cyclo disc</td><td>2</td></tr>
+<tr><td>Eccentric shaft J4</td><td>1</td></tr>
+<tr><td>J4 ring rollers</td><td>12</td></tr>
+<tr><td>Joint 4 Output shaft</td><td>1</td></tr>
+<tr><td>Joint 4 Output spacers</td><td>10</td></tr>
+<tr><td>Joint 4 motor case</td><td>1</td></tr>
+<tr><td>Joint 4 top cover</td><td>1</td></tr>
+<tr class="group"><td colspan="2">01 - Wrist (joint 6)</td></tr>
+<tr><td>Joint 6 output shaft</td><td>1</td></tr>
+<tr><td>Tool plate - universal <small>(changed from Faze4)</small></td><td>1</td></tr>
+<tr><td>Wrist case</td><td>1</td></tr>
+<tr><td>Wrist cover</td><td>1</td></tr>
+<tr><td>Wrist cover - cable exit wide <small>(changed from Faze4)</small></td><td>1</td></tr>
+<tr class="group"><td colspan="2">02 - Wrist pitch gearbox (joint 5)</td></tr>
+<tr><td>11_1 cyclo disc</td><td>2</td></tr>
+<tr><td>Eccentric shaft J5</td><td>1</td></tr>
+<tr><td>J5 ring rollers</td><td>12</td></tr>
+<tr><td>Joint 5 Output shaft</td><td>1</td></tr>
+<tr><td>Joint 5 Output spacers</td><td>10</td></tr>
+<tr><td>Joint 5 switch trigger</td><td>1</td></tr>
+<tr><td>Servo_gripper_plug</td><td>1</td></tr>
+<tr class="group"><td colspan="2">03 - Forearm body</td></tr>
+<tr><td>Forearm main case - wide motor plug <small>(changed from Faze4)</small></td><td>1</td></tr>
+<tr><td>Forearm top cover</td><td>1</td></tr>
+<tr class="group"><td colspan="2">04 - Forearm roll links</td></tr>
+<tr><td>Joint 4 shaft</td><td>1</td></tr>
+<tr><td>Joint 5 28 teeth pulley</td><td>2</td></tr>
+<tr class="group"><td colspan="2">05 - Elbow, joint 4 extras</td></tr>
+<tr><td>Joint 4 limit switch cover</td><td>1</td></tr>
+<tr><td>Joint 4 offset</td><td>1</td></tr>
+<tr class="group"><td colspan="2">06 - Elbow gearbox (joint 3)</td></tr>
+<tr><td>15_1 cyclo disc</td><td>2</td></tr>
+<tr><td>Joint 3 cover</td><td>1</td></tr>
+<tr><td>Joint 3 eccentric shaft</td><td>1</td></tr>
+<tr><td>Joint 3 main case</td><td>1</td></tr>
+<tr><td>Joint 3 output shaft</td><td>1</td></tr>
+<tr><td>Joint 3 ring spacers</td><td>32</td></tr>
+<tr><td>Joint 3 top cover</td><td>1</td></tr>
+<tr class="group"><td colspan="2">07 - Lower arm belt drive</td></tr>
+<tr><td>26 teeth Joint 4 pulley</td><td>1</td></tr>
+<tr><td>Joint 4 pulley 28 teeth</td><td>1</td></tr>
+<tr class="group"><td colspan="2">08 - Upper arm</td></tr>
+<tr><td>Fork</td><td>1</td></tr>
+<tr><td>Fork motor</td><td>1</td></tr>
+<tr><td>Fork wires</td><td>1</td></tr>
+<tr><td>Joint 3 limit trigger</td><td>1</td></tr>
+<tr class="group"><td colspan="2">09 - Shoulder gearbox (joint 2)</td></tr>
+<tr><td>27to1 disc _ rework</td><td>2</td></tr>
+<tr><td>27to1 esc shaft _ rework_2</td><td>1</td></tr>
+<tr><td>Joint 2 cover</td><td>1</td></tr>
+<tr><td>Joint 2 main case</td><td>1</td></tr>
+<tr><td>Joint 2 output shaft</td><td>1</td></tr>
+<tr><td>Joint 2 ring spacers</td><td>28</td></tr>
+<tr><td>Joint 2 top case</td><td>1</td></tr>
+<tr class="group"><td colspan="2">10 - Rotating base</td></tr>
+<tr><td>Joint 1 output shaft</td><td>1</td></tr>
+<tr><td>Rotating base motor</td><td>1</td></tr>
+<tr><td>Rotating base wires</td><td>1</td></tr>
+<tr><td>joint2_limit_trigger</td><td>1</td></tr>
+<tr class="group"><td colspan="2">11 - Base (joint 1)</td></tr>
+<tr><td>15_1 cyclo disc</td><td>2</td></tr>
+<tr><td>36 teeth pulley</td><td>1</td></tr>
+<tr><td>Ball bearing retainer</td><td>1</td></tr>
+<tr><td>Joint 1 cover</td><td>1</td></tr>
+<tr><td>Joint 1 eccentric shaft</td><td>1</td></tr>
+<tr><td>Joint 1 main case</td><td>1</td></tr>
+<tr><td>Joint 1 ring spacers</td><td>32</td></tr>
+<tr><td>Joint1 top cover</td><td>1</td></tr>
+<tr><td>Main base</td><td>1</td></tr>
+<tr><td>Shaft blocker</td><td>1</td></tr>
+<tr><td>Wire harness - wide bore <small>(changed from Faze4)</small></td><td>1</td></tr>
+<tr><td>joint 1 cyclo output shaft</td><td>1</td></tr>
+<tr class="group"><td colspan="2">12 - Lids</td></tr>
+<tr><td>Elbow lid - plug window <small>(changed from Faze4)</small></td><td>1</td></tr>
+<tr><td>Forearm motor lid</td><td>1</td></tr>
+<tr><td>Forearm wires lid - from Faze4 model <small>(changed from Faze4)</small></td><td>1</td></tr>
+<tr><td>Rotating base lid</td><td>1</td></tr>
+<tr><td>Upper arm lid</td><td>1</td></tr>
+</table></div>
+</details>
+
+<h2>Demo code</h2>
+<p>Runs the arm's firmware logic on your computer, no hardware needed (Python 3 and a C++ compiler).
+Unzip the code, then:</p>
+<pre>python3 demo.py</pre>
+<p><a href="code/demo.py">demo.py</a> and <a href="code/SETUP.md">setup for two Unos</a>.</p>
+
+<p><small>Based on <a href="https://github.com/Source-Robotics/Faze4-Robotic-arm">Faze4</a> by Petar Crnjak /
+Source Robotics, shared under CERN-OHL-S-2.0 with no warranty. Not an official Faze4 page.
+<a href="LICENSE.txt">Licence</a>, <a href="NOTICE.txt">notice</a>, <a href="CHANGES.md">changes</a>.</small></p>
+
+</body>
+</html>
