@@ -25,20 +25,22 @@
 
 <h1>Faze4 robot arm on two Arduino Unos</h1>
 <div class="warn"><p><b>Not built or tested yet.</b> Have a qualified adult wire the mains side. The arm
-falls if the power is cut.</p></div>
+falls if the power is cut. Clamp the base to the table.</p></div>
 
 <h2>Downloads</h2>
 <ul>
   <li><a href="downloads/arm-print-files.zip" download>Arm print files</a> (2.6 MB)</li>
-  <li><a href="downloads/electronics-box.zip" download>Electronics box</a> (0.8 MB, draft)</li>
+  <li><a href="downloads/printed-base.zip" download>Printed base</a> (11.1 MB), holds the electronics;
+      <a href="files/printed-base-guide.pdf">build guide</a></li>
   <li><a href="downloads/arm-code.zip" download>Code and setup notes</a> (0.02 MB)</li>
-  <li><a href="files/wiring.pdf">Wiring drawings</a></li>
+  <li><a href="files/wire-plan.pdf">Wire plan</a>: every wire, colour and length (<a href="files/wire-plan.csv" download>CSV</a>)</li>
+  <li><a href="files/wiring.pdf">Wiring drawings</a>, pin by pin (where they differ, follow the wire plan)</li>
   <li><a href="files/bom.csv" download>Parts list spreadsheet</a></li>
   <li><a href="https://github.com/Source-Robotics/Faze4-Robotic-arm/blob/master/Assembly%20instructions%203.1.pdf">Assembly instructions</a> (Faze4's)</li>
 </ul>
 
 <h2>Parts list</h2>
-<p>About $903 US before tax and shipping, plus two Arduino Unos and a 3D printer. $536 of it
+<p>About $943 US before tax and shipping, plus two Arduino Unos and a 3D printer. $576 of it
 is <span class="unchecked">not checked</span>.</p>
 <details><summary>A. Test gearbox, build first ($82)</summary>
 <div class="scroll"><table><tr><th>Item</th><th>Spec</th><th>Needed</th><th>Buy</th><th class="num">USD</th><th>Price from</th></tr>
@@ -57,11 +59,11 @@ is <span class="unchecked">not checked</span>.</p>
 <tr><td><a href="https://www.amazon.com/s?k=HilBeliFU+M3+set+screw+200pcs">M3 set screw, 4 mm</a><br><small>enough for the arm too</small></td><td>HilBeliFU 200 pc kit</td><td>1 (arm: 6)</td><td>1 kit</td><td class="num">7.99</td><td>Amazon, 13 Dec 2026</td></tr>
 </table></div>
 </details>
-<details><summary>B. Rest of the arm ($821)</summary>
+<details><summary>B. Rest of the arm ($861)</summary>
 <div class="scroll"><table><tr><th>Item</th><th>Spec</th><th>Needed</th><th>Buy</th><th class="num">USD</th><th>Price from</th></tr>
 <tr class="group"><td colspan="6">Filament</td></tr>
 <tr><td><a href="https://www.amazon.com/s?k=ELEGOO+PETG+3kg+white+1.75">PETG 1.75 mm</a><br><small>also prints the test gearbox</small></td><td>3 kg spool</td><td>about 7 kg</td><td>2 x 3 kg</td><td class="num">66.58</td><td>Amazon, 13 Dec 2026</td></tr>
-<tr><td><a href="https://www.amazon.com/s?k=PETG+1.75mm+2kg">PETG 1.75 mm, more</a></td><td>to reach 8 kg</td><td>2 kg</td><td>2 x 1 kg</td><td class="num">22.00</td><td class="unchecked">NOT CHECKED</td></tr>
+<tr><td><a href="https://www.amazon.com/s?k=PETG+1.75mm+2kg">PETG 1.75 mm, more</a></td><td>to reach 11 kg</td><td>5 kg</td><td>5 x 1 kg</td><td class="num">55.00</td><td class="unchecked">NOT CHECKED</td></tr>
 <tr class="group"><td colspan="6">Motors</td></tr>
 <tr><td><a href="https://www.omc-stepperonline.com/nema-23-stepper-motor-2-4nm-339-79oz-in-4a-57x57x82mm-8mm-shaft-4-wires-23hs32-4004s">Joint 2 NEMA 23</a><br><small>choice not final</small></td><td>23HS32-4004S, single shaft, 4 A, 2.4 N·m</td><td>1</td><td>1</td><td class="num">18.92</td><td>maker&#x27;s shop, not Amazon</td></tr>
 <tr><td><a href="https://www.omc-stepperonline.com/nema-23-bipolar-0-9deg-1-26nm-178-4oz-in-2-8a-2-5v-57x57x56mm-4-wires-23hm22-2804s">NEMA 23, 0.9 degree</a></td><td>23HM22-2804S, 2.8 A, single shaft</td><td>1</td><td>1</td><td class="num">18.46</td><td>maker&#x27;s shop, not Amazon</td></tr>
@@ -77,7 +79,6 @@ is <span class="unchecked">not checked</span>.</p>
 <tr><td><a href="https://www.amazon.com/s?k=22mm+emergency+stop+button+2NC">Emergency stop</a><br><small>1NO+1NC will not do</small></td><td>22 mm, twist release, 2 NC contacts</td><td>1</td><td>1</td><td class="num">9.00</td><td class="unchecked">NOT CHECKED</td></tr>
 <tr><td><a href="https://www.amazon.com/s?k=fused+switched+C14+inlet+module+with+cord">Mains inlet and cord</a><br><small>mains</small></td><td>fused, switched IEC C14</td><td>1</td><td>1</td><td class="num">15.00</td><td class="unchecked">NOT CHECKED</td></tr>
 <tr><td><a href="https://www.amazon.com/s?k=inline+blade+fuse+holder+16AWG+fuses">Blade fuse holders and fuses</a></td><td>inline, 10 A and 5 A</td><td>2</td><td>1 set</td><td class="num">8.00</td><td class="unchecked">NOT CHECKED</td></tr>
-<tr><td><a href="https://www.amazon.com/s?k=5V+3A+power+adapter">5 V adapter for tool</a></td><td>5 V 3 A plug-in</td><td>1</td><td>1</td><td class="num">9.00</td><td class="unchecked">NOT CHECKED</td></tr>
 <tr><td><a href="https://www.amazon.com/s?k=logic+level+MOSFET+module+2+pack">MOSFET modules</a></td><td>logic level (tool end)</td><td>2</td><td>2</td><td class="num">8.00</td><td class="unchecked">NOT CHECKED</td></tr>
 <tr><td><a href="https://www.amazon.com/s?k=PC817+optocoupler+4.7k+resistor+kit">Optocouplers and resistors</a></td><td>PC817 x2, 4.7 kOhm x2</td><td>2 + 2</td><td>pack</td><td class="num">9.00</td><td class="unchecked">NOT CHECKED</td></tr>
 <tr><td><a href="https://www.amazon.com/s?k=USB+A+to+B+cable+2+pack">USB data cables</a><br><small>skip if owned</small></td><td>USB A-B, for the Unos</td><td>2</td><td>2</td><td class="num">7.00</td><td class="unchecked">NOT CHECKED</td></tr>
@@ -86,10 +87,10 @@ is <span class="unchecked">not checked</span>.</p>
 <tr><td><a href="https://www.amazon.com/s?k=micro+limit+switch+roller+lever+solder+20+pack">Micro switches</a><br><small>joints 2-5</small></td><td>roller lever, bare solder tabs</td><td>5</td><td>20-pack</td><td class="num">7.00</td><td class="unchecked">NOT CHECKED</td></tr>
 <tr><td><a href="https://www.ebay.com/itm/302530950073">HTD 5M belts, 10 mm wide</a></td><td>lengths 285, 430, 490 mm</td><td>1 each</td><td>3</td><td class="num">12.00</td><td class="unchecked">NOT CHECKED</td></tr>
 <tr class="group"><td colspan="6">Wire</td></tr>
-<tr><td><a href="https://www.amazon.com/s?k=22AWG+silicone+wire+4+colors+10m">22 AWG single wires</a><br><small>not jacketed cable</small></td><td>4 colours x 10 m, 1.7 mm OD or less</td><td>4 x 10 m</td><td>1 set</td><td class="num">18.00</td><td class="unchecked">NOT CHECKED</td></tr>
-<tr><td><a href="https://www.amazon.com/s?k=24AWG+wire+2+colors+10m">24 AWG single wires</a></td><td>2 colours x 10 m</td><td>2 x 10 m</td><td>1 set</td><td class="num">12.00</td><td class="unchecked">NOT CHECKED</td></tr>
-<tr><td><a href="https://www.amazon.com/s?k=18AWG+silicone+wire+red+black">18 AWG wire</a></td><td>red and black</td><td>1 set</td><td>1 set</td><td class="num">10.00</td><td class="unchecked">NOT CHECKED</td></tr>
-<tr><td><a href="https://www.amazon.com/s?k=28AWG+wire+kit+10+colors">Tool cable wires</a></td><td>8 + 2 wires, 3 m, 1.2 mm OD or less</td><td>10 x 3 m</td><td>1 set</td><td class="num">9.00</td><td class="unchecked">NOT CHECKED</td></tr>
+<tr><td><a href="https://www.amazon.com/s?k=22AWG+silicone+wire+4+colors+10m">22 AWG stranded silicone, arm motors</a><br><small>see the wire plan; not jacketed cable</small></td><td>black, green, red, blue, 10 m each, 1.7 mm OD max</td><td>4 x 6.6 m</td><td>1 set</td><td class="num">18.00</td><td class="unchecked">NOT CHECKED</td></tr>
+<tr><td><a href="https://www.amazon.com/s?k=24AWG+silicone+wire+kit+6+colors+10m">24 AWG stranded silicone, switches, sensors, box</a><br><small>see the wire plan</small></td><td>black, yellow, orange, white, blue, green, 10 m each</td><td>6 colours</td><td>1 set</td><td class="num">18.00</td><td class="unchecked">NOT CHECKED</td></tr>
+<tr><td><a href="https://www.amazon.com/s?k=26AWG+UL1571+wire+kit">26 AWG tool cable wires, UL1571 or ETFE</a><br><small>not ordinary silicone (too thick)</small></td><td>red, brown, black, green, orange, blue, white, yellow, 5 m each, 1.2 mm OD max</td><td>8 x 2.8 m</td><td>1 set</td><td class="num">14.00</td><td class="unchecked">NOT CHECKED</td></tr>
+<tr><td><a href="https://www.amazon.com/s?k=18AWG+silicone+wire+red+black">18 AWG stranded, inside the box</a></td><td>red and black, 3 m each</td><td>about 3 m each</td><td>1 set</td><td class="num">10.00</td><td class="unchecked">NOT CHECKED</td></tr>
 <tr><td><a href="https://www.amazon.com/s?k=JST+XH+connector+kit">JST XH kit and hook-up wire</a></td><td>crimp after threading</td><td>1</td><td>1</td><td class="num">10.00</td><td class="unchecked">NOT CHECKED</td></tr>
 <tr><td><a href="https://www.amazon.com/s?k=12+position+screw+terminal+strip+bus+bar">Screw strips and bus bars</a></td><td>3 x 12-way strips, 2 bus bars</td><td>3 + 2</td><td>1 set</td><td class="num">12.00</td><td class="unchecked">NOT CHECKED</td></tr>
 <tr><td><a href="https://www.amazon.com/s?k=heat+shrink+sleeving+zip+tie+kit">Heat-shrink, sleeving, 3 mm zip ties</a></td><td></td><td>1 set</td><td>1 set</td><td class="num">10.00</td><td class="unchecked">NOT CHECKED</td></tr>
@@ -115,17 +116,14 @@ is <span class="unchecked">not checked</span>.</p>
 <tr><td><a href="https://www.amazon.com/s?k=M5+socket+head+screw+assortment+8mm+to+40mm+nuts">M5 kit</a></td><td>socket cap 8, 25, 30, 40 mm, nuts</td><td>12, 8, 13, 10; nuts 15</td><td>1 kit</td><td class="num">14.00</td><td class="unchecked">NOT CHECKED</td></tr>
 <tr><td><a href="https://www.amazon.com/s?k=M10x60+socket+head+cap+screw+with+nuts">M10 x 60 socket cap and nuts</a></td><td></td><td>4 + 4</td><td>1 pack</td><td class="num">9.00</td><td class="unchecked">NOT CHECKED</td></tr>
 <tr><td><a href="https://www.amazon.com/s?k=M3x4x5+heat+set+insert+100+pack">M3 x 4 brass heat-set inserts</a></td><td></td><td>12 (more for tool plate)</td><td>100-pack</td><td class="num">7.00</td><td class="unchecked">NOT CHECKED</td></tr>
-<tr class="group"><td colspan="6">Box</td></tr>
-<tr><td><a href="https://www.amazon.com/s?k=plywood+12mm+sheet">Plywood 12 mm</a><br><small>price covers next 4 rows</small></td><td>900 x 600 mm</td><td>1</td><td>box wood lot</td><td class="num">68.00</td><td class="unchecked">NOT CHECKED</td></tr>
-<tr><td><a href="https://www.amazon.com/s?k=plywood+5mm+sheet">Plywood 5 mm</a><br><small>in lot</small></td><td>900 x 600 mm, two lids</td><td>1</td><td>lot</td><td class="num"></td><td class="unchecked">NOT CHECKED</td></tr>
-<tr><td><a href="https://www.amazon.com/s?k=1x4+pine+board+8ft">1x4 pine</a><br><small>in lot</small></td><td>19 x 89 mm, 8 ft</td><td>2</td><td>lot</td><td class="num"></td><td class="unchecked">NOT CHECKED</td></tr>
-<tr><td><a href="https://www.amazon.com/s?k=wood+screws+3.5x12">Wood screws 3.5 x 12</a><br><small>in lot</small></td><td></td><td>80</td><td>lot</td><td class="num"></td><td class="unchecked">NOT CHECKED</td></tr>
-<tr><td><a href="https://www.amazon.com/s?k=wood+screws+4x30">Wood screws 4 x 30</a><br><small>in lot</small></td><td></td><td>30</td><td>lot</td><td class="num"></td><td class="unchecked">NOT CHECKED</td></tr>
-<tr><td><a href="https://www.amazon.com/s?k=slotted+wire+duct+25x25">Slotted wire duct</a><br><small>price covers next 4 rows</small></td><td>25 x 25 mm: 556, 680, 316 mm</td><td>1.6 m</td><td>box hardware lot</td><td class="num">20.00</td><td class="unchecked">NOT CHECKED</td></tr>
-<tr><td><a href="https://www.amazon.com/s?k=M4x16+machine+screw+washer">M4 x 16 screws and washers</a><br><small>in lot</small></td><td>under the supplies</td><td>8 + 16</td><td>lot</td><td class="num"></td><td class="unchecked">NOT CHECKED</td></tr>
-<tr><td><a href="https://www.amazon.com/s?k=M3+5mm+spacer">M3 spacers</a><br><small>in lot</small></td><td>5 mm</td><td>16</td><td>lot</td><td class="num"></td><td class="unchecked">NOT CHECKED</td></tr>
-<tr><td><a href="https://www.amazon.com/s?k=20mm+rubber+grommet">Grommet</a><br><small>in lot</small></td><td>20 mm</td><td>1</td><td>lot</td><td class="num"></td><td class="unchecked">NOT CHECKED</td></tr>
-<tr><td><a href="https://www.amazon.com/s?k=rubber+feet+10mm">Rubber feet</a><br><small>in lot</small></td><td>10 mm or taller</td><td>1 set</td><td>lot</td><td class="num"></td><td class="unchecked">NOT CHECKED</td></tr>
+<tr class="group"><td colspan="6">Base</td></tr>
+<tr><td><a href="https://www.amazon.com/s?k=24V+120mm+fan+2+pack">Fans, 120 x 120 x 25, 24 V, with guards</a></td><td>holes 105 mm square</td><td>2</td><td>2-pack</td><td class="num">18.00</td><td class="unchecked">NOT CHECKED</td></tr>
+<tr><td><a href="https://www.amazon.com/s?k=24V+to+5V+5A+buck+converter">24 V to 5 V converter</a></td><td>5 A buck module</td><td>1</td><td>1</td><td class="num">10.00</td><td class="unchecked">NOT CHECKED</td></tr>
+<tr><td><a href="https://www.amazon.com/s?k=powered+USB+3.0+hub+7+port">Powered USB 3.0 hub and cable to the computer</a></td><td>7 ports, 5 V input</td><td>1</td><td>1</td><td class="num">30.00</td><td class="unchecked">NOT CHECKED</td></tr>
+<tr><td><a href="https://www.amazon.com/s?k=M6+threaded+rod+nuts+washers">M6 threaded rod, nuts, wide washers</a></td><td>4 x 180 mm</td><td>4</td><td>1 set</td><td class="num">8.00</td><td class="unchecked">NOT CHECKED</td></tr>
+<tr><td><a href="https://www.amazon.com/s?k=F+clamp+150mm+2+pack">F-clamps</a></td><td>150 mm</td><td>2</td><td>2-pack</td><td class="num">12.00</td><td class="unchecked">NOT CHECKED</td></tr>
+<tr><td><a href="https://www.amazon.com/s?k=M3+M4+countersunk+screw+assortment+nuts">Screws: M3 countersunk x4 and x6, M3 x 16, M4 x 8, M4 x 35, nuts</a></td><td>base and fans</td><td>about 180</td><td>1 kit</td><td class="num">10.00</td><td class="unchecked">NOT CHECKED</td></tr>
+<tr><td><a href="https://www.amazon.com/s?k=rubber+grommet+and+feet+set">Grommet and rubber feet</a></td><td>28 mm hole; feet 10 mm or taller</td><td>1 set</td><td>1 set</td><td class="num">5.00</td><td class="unchecked">NOT CHECKED</td></tr>
 </table></div>
 </details>
 <details><summary>Optional</summary>
@@ -136,7 +134,7 @@ is <span class="unchecked">not checked</span>.</p>
 <tr><td><a href="https://www.amazon.com/s?k=4mm+pneumatic+bulkhead+M12+tube">Air fittings and 4 mm tube</a><br><small>air gripper only (Faze4 list)</small></td><td>2 x M12 bulkheads, 4 M12 nuts, tube</td><td>set</td><td>1 set</td><td class="num">14.00</td><td class="unchecked">NOT CHECKED</td></tr>
 </table></div>
 </details>
-<details><summary>Printed parts (about 7 kg, 700+ hours)</summary>
+<details><summary>Arm printed parts (about 7 kg, 700+ hours)</summary>
 <div class="scroll"><table><tr><th>Part</th><th>Qty</th></tr>
 <tr class="group"><td colspan="2">00 Test gearbox (joint 4)</td></tr>
 <tr><td>11_1 cyclo disc</td><td>2</td></tr>
@@ -219,6 +217,9 @@ is <span class="unchecked">not checked</span>.</p>
 <tr><td>Upper arm lid</td><td>1</td></tr>
 </table></div>
 </details>
+
+<p>The base is extra: 19 plates, about 185 hours and 2.5 kg of PETG (slicer estimates). Nothing in it has
+been printed yet, and some part sizes in it are estimates.</p>
 
 <h2>Demo code</h2>
 <p>Runs the arm's firmware logic on your computer, no hardware needed (Python 3 and a C++ compiler).

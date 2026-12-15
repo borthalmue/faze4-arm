@@ -10,7 +10,7 @@ A,Screws,M3 screw and nut kit,"MOPFOL 340 pc, pan head, M3x5 to x20","x20: 5, x1
 A,Screws,M3 x 25 pan head,"cSeao, with nuts",12,1 pack,6.39,"Amazon, 13 Dec 2026",,https://www.amazon.com/s?k=cSeao+M3+x+25mm+pan+head+phillips
 A,Screws,"M3 set screw, 4 mm",HilBeliFU 200 pc kit,1 (arm: 6),1 kit,7.99,"Amazon, 13 Dec 2026",enough for the arm too,https://www.amazon.com/s?k=HilBeliFU+M3+set+screw+200pcs
 B,Filament,PETG 1.75 mm,3 kg spool,about 7 kg,2 x 3 kg,66.58,"Amazon, 13 Dec 2026",also prints the test gearbox,https://www.amazon.com/s?k=ELEGOO+PETG+3kg+white+1.75
-B,Filament,"PETG 1.75 mm, more",to reach 8 kg,2 kg,2 x 1 kg,22.00,NOT CHECKED,,https://www.amazon.com/s?k=PETG+1.75mm+2kg
+B,Filament,"PETG 1.75 mm, more",to reach 11 kg,5 kg,5 x 1 kg,55.00,NOT CHECKED,,https://www.amazon.com/s?k=PETG+1.75mm+2kg
 B,Motors,Joint 2 NEMA 23,"23HS32-4004S, single shaft, 4 A, 2.4 N·m",1,1,18.92,"maker's shop, not Amazon",choice not final,https://www.omc-stepperonline.com/nema-23-stepper-motor-2-4nm-339-79oz-in-4a-57x57x82mm-8mm-shaft-4-wires-23hs32-4004s
 B,Motors,"NEMA 23, 0.9 degree","23HM22-2804S, 2.8 A, single shaft",1,1,18.46,"maker's shop, not Amazon",,https://www.omc-stepperonline.com/nema-23-bipolar-0-9deg-1-26nm-178-4oz-in-2-8a-2-5v-57x57x56mm-4-wires-23hm22-2804s
 B,Motors,"NEMA 23, 1.5 A","23HS22-1504S, single shaft",1,1,13.37,"maker's shop, not Amazon",,https://www.omc-stepperonline.com/nema-23-bipolar-1-8deg-1-16nm-164-3oz-in-1-5a-5-4v-57x57x56mm-4-wires-23hs22-1504s
@@ -24,17 +24,16 @@ B,Electronics,Relay coil diodes,1N4007,2,pack,5.00,NOT CHECKED,,https://www.amaz
 B,Electronics,Emergency stop,"22 mm, twist release, 2 NC contacts",1,1,9.00,NOT CHECKED,1NO+1NC will not do,https://www.amazon.com/s?k=22mm+emergency+stop+button+2NC
 B,Electronics,Mains inlet and cord,"fused, switched IEC C14",1,1,15.00,NOT CHECKED,mains,https://www.amazon.com/s?k=fused+switched+C14+inlet+module+with+cord
 B,Electronics,Blade fuse holders and fuses,"inline, 10 A and 5 A",2,1 set,8.00,NOT CHECKED,,https://www.amazon.com/s?k=inline+blade+fuse+holder+16AWG+fuses
-B,Electronics,5 V adapter for tool,5 V 3 A plug-in,1,1,9.00,NOT CHECKED,,https://www.amazon.com/s?k=5V+3A+power+adapter
 B,Electronics,MOSFET modules,logic level (tool end),2,2,8.00,NOT CHECKED,,https://www.amazon.com/s?k=logic+level+MOSFET+module+2+pack
 B,Electronics,Optocouplers and resistors,"PC817 x2, 4.7 kOhm x2",2 + 2,pack,9.00,NOT CHECKED,,https://www.amazon.com/s?k=PC817+optocoupler+4.7k+resistor+kit
 B,Electronics,USB data cables,"USB A-B, for the Unos",2,2,7.00,NOT CHECKED,skip if owned,https://www.amazon.com/s?k=USB+A+to+B+cable+2+pack
 B,Sensors and belts,Inductive sensors,"M8, NPN, normally open",2,2-pack,12.00,NOT CHECKED,"joints 1, 6",https://www.amazon.com/s?k=M8+inductive+proximity+sensor+NPN+NO+2+pack
 B,Sensors and belts,Micro switches,"roller lever, bare solder tabs",5,20-pack,7.00,NOT CHECKED,joints 2-5,https://www.amazon.com/s?k=micro+limit+switch+roller+lever+solder+20+pack
 B,Sensors and belts,"HTD 5M belts, 10 mm wide","lengths 285, 430, 490 mm",1 each,3,12.00,NOT CHECKED,,https://www.ebay.com/itm/302530950073
-B,Wire,22 AWG single wires,"4 colours x 10 m, 1.7 mm OD or less",4 x 10 m,1 set,18.00,NOT CHECKED,not jacketed cable,https://www.amazon.com/s?k=22AWG+silicone+wire+4+colors+10m
-B,Wire,24 AWG single wires,2 colours x 10 m,2 x 10 m,1 set,12.00,NOT CHECKED,,https://www.amazon.com/s?k=24AWG+wire+2+colors+10m
-B,Wire,18 AWG wire,red and black,1 set,1 set,10.00,NOT CHECKED,,https://www.amazon.com/s?k=18AWG+silicone+wire+red+black
-B,Wire,Tool cable wires,"8 + 2 wires, 3 m, 1.2 mm OD or less",10 x 3 m,1 set,9.00,NOT CHECKED,,https://www.amazon.com/s?k=28AWG+wire+kit+10+colors
+B,Wire,"22 AWG stranded silicone, arm motors","black, green, red, blue, 10 m each, 1.7 mm OD max",4 x 6.6 m,1 set,18.00,NOT CHECKED,see the wire plan; not jacketed cable,https://www.amazon.com/s?k=22AWG+silicone+wire+4+colors+10m
+B,Wire,"24 AWG stranded silicone, switches, sensors, box","black, yellow, orange, white, blue, green, 10 m each",6 colours,1 set,18.00,NOT CHECKED,see the wire plan,https://www.amazon.com/s?k=24AWG+silicone+wire+kit+6+colors+10m
+B,Wire,"26 AWG tool cable wires, UL1571 or ETFE","red, brown, black, green, orange, blue, white, yellow, 5 m each, 1.2 mm OD max",8 x 2.8 m,1 set,14.00,NOT CHECKED,not ordinary silicone (too thick),https://www.amazon.com/s?k=26AWG+UL1571+wire+kit
+B,Wire,"18 AWG stranded, inside the box","red and black, 3 m each",about 3 m each,1 set,10.00,NOT CHECKED,,https://www.amazon.com/s?k=18AWG+silicone+wire+red+black
 B,Wire,JST XH kit and hook-up wire,crimp after threading,1,1,10.00,NOT CHECKED,,https://www.amazon.com/s?k=JST+XH+connector+kit
 B,Wire,Screw strips and bus bars,"3 x 12-way strips, 2 bus bars",3 + 2,1 set,12.00,NOT CHECKED,,https://www.amazon.com/s?k=12+position+screw+terminal+strip+bus+bar
 B,Wire,"Heat-shrink, sleeving, 3 mm zip ties",,1 set,1 set,10.00,NOT CHECKED,,https://www.amazon.com/s?k=heat+shrink+sleeving+zip+tie+kit
@@ -58,16 +57,13 @@ B,Screws,M5 x 20 socket cap,,27,50-pack,8.00,NOT CHECKED,,https://www.amazon.com
 B,Screws,M5 kit,"socket cap 8, 25, 30, 40 mm, nuts","12, 8, 13, 10; nuts 15",1 kit,14.00,NOT CHECKED,,https://www.amazon.com/s?k=M5+socket+head+screw+assortment+8mm+to+40mm+nuts
 B,Screws,M10 x 60 socket cap and nuts,,4 + 4,1 pack,9.00,NOT CHECKED,,https://www.amazon.com/s?k=M10x60+socket+head+cap+screw+with+nuts
 B,Screws,M3 x 4 brass heat-set inserts,,12 (more for tool plate),100-pack,7.00,NOT CHECKED,,https://www.amazon.com/s?k=M3x4x5+heat+set+insert+100+pack
-B,Box,Plywood 12 mm,900 x 600 mm,1,box wood lot,68.00,NOT CHECKED,price covers next 4 rows,https://www.amazon.com/s?k=plywood+12mm+sheet
-B,Box,Plywood 5 mm,"900 x 600 mm, two lids",1,lot,0.00,NOT CHECKED,in lot,https://www.amazon.com/s?k=plywood+5mm+sheet
-B,Box,1x4 pine,"19 x 89 mm, 8 ft",2,lot,0.00,NOT CHECKED,in lot,https://www.amazon.com/s?k=1x4+pine+board+8ft
-B,Box,Wood screws 3.5 x 12,,80,lot,0.00,NOT CHECKED,in lot,https://www.amazon.com/s?k=wood+screws+3.5x12
-B,Box,Wood screws 4 x 30,,30,lot,0.00,NOT CHECKED,in lot,https://www.amazon.com/s?k=wood+screws+4x30
-B,Box,Slotted wire duct,"25 x 25 mm: 556, 680, 316 mm",1.6 m,box hardware lot,20.00,NOT CHECKED,price covers next 4 rows,https://www.amazon.com/s?k=slotted+wire+duct+25x25
-B,Box,M4 x 16 screws and washers,under the supplies,8 + 16,lot,0.00,NOT CHECKED,in lot,https://www.amazon.com/s?k=M4x16+machine+screw+washer
-B,Box,M3 spacers,5 mm,16,lot,0.00,NOT CHECKED,in lot,https://www.amazon.com/s?k=M3+5mm+spacer
-B,Box,Grommet,20 mm,1,lot,0.00,NOT CHECKED,in lot,https://www.amazon.com/s?k=20mm+rubber+grommet
-B,Box,Rubber feet,10 mm or taller,1 set,lot,0.00,NOT CHECKED,in lot,https://www.amazon.com/s?k=rubber+feet+10mm
+B,Base,"Fans, 120 x 120 x 25, 24 V, with guards",holes 105 mm square,2,2-pack,18.00,NOT CHECKED,,https://www.amazon.com/s?k=24V+120mm+fan+2+pack
+B,Base,24 V to 5 V converter,5 A buck module,1,1,10.00,NOT CHECKED,,https://www.amazon.com/s?k=24V+to+5V+5A+buck+converter
+B,Base,Powered USB 3.0 hub and cable to the computer,"7 ports, 5 V input",1,1,30.00,NOT CHECKED,,https://www.amazon.com/s?k=powered+USB+3.0+hub+7+port
+B,Base,"M6 threaded rod, nuts, wide washers",4 x 180 mm,4,1 set,8.00,NOT CHECKED,,https://www.amazon.com/s?k=M6+threaded+rod+nuts+washers
+B,Base,F-clamps,150 mm,2,2-pack,12.00,NOT CHECKED,,https://www.amazon.com/s?k=F+clamp+150mm+2+pack
+B,Base,"Screws: M3 countersunk x4 and x6, M3 x 16, M4 x 8, M4 x 35, nuts",base and fans,about 180,1 kit,10.00,NOT CHECKED,,https://www.amazon.com/s?k=M3+M4+countersunk+screw+assortment+nuts
+B,Base,Grommet and rubber feet,28 mm hole; feet 10 mm or taller,1 set,1 set,5.00,NOT CHECKED,,https://www.amazon.com/s?k=rubber+grommet+and+feet+set
 Optional,Optional,Multimeter,if you have none,1,1,15.00,NOT CHECKED,needed for wiring checks,https://www.amazon.com/s?k=digital+multimeter
 Optional,Optional,Gripper servo,MG996R,1,1,8.00,NOT CHECKED,tool end,https://www.amazon.com/s?k=MG996R+servo
 Optional,Optional,Air fittings and 4 mm tube,"2 x M12 bulkheads, 4 M12 nuts, tube",set,1 set,14.00,NOT CHECKED,air gripper only (Faze4 list),https://www.amazon.com/s?k=4mm+pneumatic+bulkhead+M12+tube

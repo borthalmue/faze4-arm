@@ -18,4 +18,6 @@ const int LIMIT_ACTIVE[6] = {LOW, HIGH, HIGH, HIGH, HIGH, LOW};
 // Homing moves the arm by itself. Its angles and directions in config.h are guesses that
 // could drive the arm into the desk. Measure them, correct config.h, then set 1.
 // While 0, HOME is refused; JOG still works, so motors can be tested.
+#ifndef HOMING_CHECKED
 #define HOMING_CHECKED 0
+#endif

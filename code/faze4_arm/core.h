@@ -90,6 +90,10 @@ class Controller {
       board_.enable(enabled_);
       ok(reply, size);
     } else if (!enabled_) snprintf(reply, size, "ERR motors are off: ENABLE 1");
+    else if (!strcmp(word, "INVERT")) {            // joints wired backwards: one bit each
+      if (busy() || homed_) snprintf(reply, size, "ERR INVERT only when stopped and not homed");
+      else { invert_ = (uint8_t)atol(rest); ok(reply, size); }
+    }
     else if (!strcmp(word, "HOME")) start_home(rest, reply, size);
     else if (!strcmp(word, "JOG")) start_jog(rest, reply, size);
     else if (!strcmp(word, "MOVE")) stage_move(rest, reply, size);
@@ -106,6 +110,8 @@ class Controller {
   const char *fault_ = "none";
   bool enabled_ = false, started_ = false, stopping_ = false, link_lost_ = false, staged_ = false, bench_ = false;
   uint8_t homed_ = 0;
+  uint8_t invert_ = 0;
+  void turn(int j, bool forward) { board_.direction(j, forward != (bool)(invert_ >> j & 1)); }
   uint32_t last_tick_ = 0, since_line_ = 0, step_wait_ = 0, stop_time_ = 0;
   long position_[JOINTS] = {0}, from_[JOINTS] = {0}, delta_[JOINTS] = {0}, target_[JOINTS] = {0};
   uint32_t gap_[JOINTS] = {0}, last_step_[JOINTS] = {0};
@@ -217,7 +223,7 @@ class Controller {
       from_[j] = position_[j];
       delta_[j] = target_[j] - position_[j];
       last_step_[j] = last_tick_ - gap_[j];
-      if (delta_[j] != 0) board_.direction(j, delta_[j] > 0);
+      if (delta_[j] != 0) turn(j, delta_[j] > 0);
     }
     move_time_ = 0;
     per_us_ = 1.0f / move_length_;
@@ -285,7 +291,7 @@ class Controller {
         rate_[j] = 0;
         phase_[j] = 0;
         forward_[j] = true;
-        board_.direction(j, true);
+        turn(j, true);
       }
       track_wait_ = TRACK_STEP_US;
       stopping_ = false;
@@ -325,7 +331,7 @@ class Controller {
       if (forward != forward_[j]) {
         forward_[j] = forward;
         phase_[j] = 0;
-        board_.direction(j, forward);
+        turn(j, forward);
       }
       rate_[j] = (uint32_t)(fabsf(speed_[j]) * 1000.0f);   // thousandths of a pulse a second
       if (speed_[j] != 0) still = false;
@@ -372,7 +378,7 @@ class Controller {
     step_wait_ = 0;
     staged_ = false;
     stopping_ = false;
-    board_.direction(j, pulses > 0);
+    turn(j, pulses > 0);
     state_ = JOGGING;
     ok(reply, size);
   }
@@ -400,7 +406,7 @@ class Controller {
     travelled_ = released_ = 0;
     step_wait_ = 0;
     stopping_ = false;
-    board_.direction(joint, seek_ == TOWARD ? HOME_FORWARD[FIRST + joint] : !HOME_FORWARD[FIRST + joint]);
+    turn(joint, seek_ == TOWARD ? HOME_FORWARD[FIRST + joint] : !HOME_FORWARD[FIRST + joint]);
     state_ = HOMING;
     ok(reply, size);
   }
@@ -416,14 +422,14 @@ class Controller {
     if (seek_ == TOWARD && active) {
       seek_ = AWAY;
       released_ = 0;
-      board_.direction(j, !HOME_FORWARD[n]);
+      turn(j, !HOME_FORWARD[n]);
       return;
     }
     if (seek_ == AWAY) {
       if (!active) released_++;
       if (released_ > BACK_OFF[n]) {
         seek_ = CREEP;
-        board_.direction(j, HOME_FORWARD[n]);
+        turn(j, HOME_FORWARD[n]);
         return;
       }
     }

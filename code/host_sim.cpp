@@ -5,6 +5,7 @@
 //   @ms N            let N milliseconds pass
 //   @switch J POS    joint J's switch is triggered at physical position POS and beyond, homeward
 //   @at J POS        put joint J physically at POS
+//   @wiring J 1|-1   -1: joint J's motor is wired backwards
 //   @estop 0|1       release or press the emergency stop
 //   @where           the physical positions, counted from the pulses the board received
 //   @servo           the last gripper angle sent to board B (-1: none). Tool lines are only noted.
@@ -18,7 +19,8 @@ struct Fake : arm::Board {
   long switch_at[arm::JOINTS] = {0};
   bool forward[arm::JOINTS] = {false};
   bool estop = false, on = false;
-  void pulse(int j) override { if (on) at[j] += forward[j] ? 1 : -1; }
+  int wiring[arm::JOINTS] = {1, 1, 1};
+  void pulse(int j) override { if (on) at[j] += forward[j] ? wiring[j] : -wiring[j]; }
   void direction(int j, bool f) override { forward[j] = f; }
   void enable(bool value) override { on = value; }
   bool limit_active(int j) override {
@@ -42,6 +44,7 @@ int main() {
         for (long i = 0; i < a * 10; i++) controller.tick(now += 100);
       } else if (sscanf(line.c_str(), "@switch %ld %ld", &a, &b) == 2) board.switch_at[a - 1 - arm::FIRST] = b;
       else if (sscanf(line.c_str(), "@at %ld %ld", &a, &b) == 2) board.at[a - 1 - arm::FIRST] = b;
+      else if (sscanf(line.c_str(), "@wiring %ld %ld", &a, &b) == 2) board.wiring[a - 1 - arm::FIRST] = (int)b;
       else if (sscanf(line.c_str(), "@estop %ld", &a) == 1) { board.estop = a != 0; controller.tick(now += 50); }
       if (line == "@servo") std::cout << "OK " << servo << std::endl;
       else if (line == "@where") {
